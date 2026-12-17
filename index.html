@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mutu Study · অফিশিয়াল লিংকসমূহ</title>
+  <style>
+    :root{
+      --bg:#fff6e8;
+      --card:#fffdf8;
+      --ink:#2c1810;
+      --brand:#5c2c16;
+      --accent:#c85a17;
+      --border:#e7d8c3;
+      --muted:#6e5849;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;min-height:100vh;
+      font-family:"Noto Sans Bengali","Hind Siliguri",system-ui,-apple-system,sans-serif;
+      background:var(--bg);color:var(--ink);
+      display:flex;justify-content:center;padding:28px 16px 44px;
+    }
+    .wrap{width:100%;max-width:460px}
+    .header{text-align:center;margin-bottom:22px}
+    .logo{
+      width:88px;height:88px;border-radius:22px;object-fit:cover;
+      border:2px solid var(--border);box-shadow:0 6px 18px rgba(92,44,22,.12);
+    }
+    h1{margin:12px 0 4px;font-size:1.45rem;color:var(--brand)}
+    .bio{margin:0;font-size:.92rem;color:var(--muted)}
+    .links{display:grid;gap:12px;margin-top:20px}
+    .btn{
+      display:flex;align-items:center;justify-content:space-between;gap:12px;
+      background:var(--card);border:1.5px solid var(--border);border-radius:14px;
+      padding:14px 18px;text-decoration:none;color:var(--ink);
+      box-shadow:0 3px 10px rgba(92,44,22,.05);
+      transition:transform .12s ease;
+    }
+    .btn:active{transform:scale(.985)}
+    .btn.primary{background:var(--brand);color:#fff6e8;border-color:var(--brand)}
+    .btn.primary .sub{color:#f5dfc2}
+    .left{display:flex;align-items:center;gap:12px}
+    .ico{font-size:1.45rem;line-height:1}
+    .title{font-weight:700;font-size:1rem;display:block}
+    .sub{font-size:.82rem;color:var(--muted);display:block}
+    .arr{font-size:1.1rem;opacity:.75}
+    footer{margin-top:26px;text-align:center;font-size:.8rem;color:var(--muted)}
+    footer a{color:var(--brand);text-decoration:none;font-weight:600}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="header">
+      <img class="logo" src="./logo.png" alt="Mutu Study">
+      <h1>Mutu Study</h1>
+      <p class="bio">ঢাবি 'ক' ও BUET ভর্তি প্রস্তুতির ফ্রি PDF লাইব্রেরি ও শর্টস</p>
+    </header>
+
+    <section class="links">
+      <a id="tgLink" class="btn primary" href="https://t.me/mutu_study_library">
+        <span class="left"><span class="ico">📌</span><span>
+          <span class="title">Telegram ফ্রি PDF লাইব্রেরি</span>
+          <span class="sub">অধ্যায়ভিত্তিক PDF ও আপডেট (@mutu_study_library)</span>
+        </span></span><span class="arr">→</span>
+      </a>
+
+      <a class="btn" href="https://www.facebook.com/1366476219877663">
+        <span class="left"><span class="ico">📘</span><span>
+          <span class="title">Facebook পেজ</span>
+          <span class="sub">MUTU STUDY · দৈনিক পোস্ট ও রিলস</span>
+        </span></span><span class="arr">→</span>
+      </a>
+
+      <a class="btn" href="https://www.youtube.com/@mutustudy">
+        <span class="left"><span class="ico">▶️</span><span>
+          <span class="title">YouTube Shorts</span>
+          <span class="sub">@mutustudy · ৩০ সেকেন্ডে কনসেপ্ট ও সমাধান</span>
+        </span></span><span class="arr">→</span>
+      </a>
+
+      <a class="btn" href="https://www.instagram.com/mutustudy/">
+        <span class="left"><span class="ico">📸</span><span>
+          <span class="title">Instagram</span>
+          <span class="sub">@mutustudy · শর্টস ও রিভিশন রিলস</span>
+        </span></span><span class="arr">→</span>
+      </a>
+
+      <a class="btn" href="https://www.tiktok.com/@mutu.study">
+        <span class="left"><span class="ico">🎵</span><span>
+          <span class="title">TikTok</span>
+          <span class="sub">@mutu.study · দ্রুত শর্টকাট ও চ্যালেঞ্জ</span>
+        </span></span><span class="arr">→</span>
+      </a>
+    </section>
+
+    <footer>
+      <a href="./privacy.html">Privacy Policy</a> · <a href="./terms.html">Terms</a>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const ref = (new URLSearchParams(window.location.search).get("from") || "").toLowerCase();
+      const map = {
+        fb: "https://t.me/+mG2tylTVWh5hNWY1", facebook: "https://t.me/+mG2tylTVWh5hNWY1",
+        ig: "https://t.me/+hDl-7-qUr95mOTZl", instagram: "https://t.me/+hDl-7-qUr95mOTZl",
+        yt: "https://t.me/+pogN-ZHQIIdlMTc1", youtube: "https://t.me/+pogN-ZHQIIdlMTc1",
+        tiktok: "https://t.me/+S1l7kqq__aw3MDk1", tt: "https://t.me/+S1l7kqq__aw3MDk1"
+      };
+      if (map[ref]) document.getElementById("tgLink").href = map[ref];
+    })();
+  </script>
+</body>
+</html>

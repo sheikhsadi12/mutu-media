@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TikTok OAuth Callback — Mutu Autopost</title>
+  <style>
+    body{font-family:system-ui,-apple-system,sans-serif;max-width:700px;margin:40px auto;padding:0 16px;background:#fff6e8;color:#1f2937;line-height:1.5}
+    .card{background:#fff;border:1px solid #eadbc4;border-radius:14px;padding:22px}
+    pre{background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:12px;overflow-x:auto;word-break:break-all;white-space:pre-wrap;font-size:13px}
+    button{background:#b45309;color:#fff;border:0;border-radius:8px;padding:10px 14px;font-weight:600;cursor:pointer;margin-right:8px;margin-top:8px}
+    .ok{color:#065f46;font-weight:600}
+    .err{color:#991b1b;font-weight:600}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>TikTok OAuth Callback</h2>
+    <div id="status">Reading parameters…</div>
+    <p><strong>Authorization Code:</strong></p>
+    <pre id="codeBox">(none)</pre>
+    <button id="copyCodeBtn" onclick="copyText('codeBox')">Copy Code</button>
+    <button onclick="copyText('urlBox')">Copy Full URL</button>
+    <p><strong>Full Redirect URL:</strong></p>
+    <pre id="urlBox"></pre>
+  </div>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get("code") || "";
+    const err = params.get("error") || "";
+    const errDesc = params.get("error_description") || "";
+    document.getElementById("urlBox").textContent = window.location.href;
+    if (err) {
+      document.getElementById("status").innerHTML = '<span class="err">Error: ' + err + ' — ' + errDesc + '</span>';
+    } else if (code) {
+      document.getElementById("status").innerHTML = '<span class="ok">Success! Copy the code or full URL below and paste it in chat.</span>';
+      document.getElementById("codeBox").textContent = code;
+    } else {
+      document.getElementById("status").textContent = "No authorization code found in URL.";
+    }
+    function copyText(id) {
+      const text = document.getElementById(id).textContent;
+      navigator.clipboard.writeText(text).then(() => alert("Copied!"));
+    }
+  </script>
+</body>
+</html>
